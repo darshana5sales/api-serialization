@@ -132,9 +132,8 @@ added, re-check that at 1265×575 before shipping.
 
 - [ ] **Contact form does not submit.** `contact.html` has `action="#"` — it
       posts nowhere. This is the site's primary conversion path.
-- [ ] **Placeholder blocks are visible page content**, not comments, on
-      `about.html` (client logo strip, three testimonial cards reading
-      "Awaiting customer approval"). Fill or remove.
+- [ ] **More testimonials.** `about.html` shows only client-confirmed quotes
+      (Apothecon so far). Add a `blockquote.ab-q` for each new approval.
 - [ ] **Blog articles waiting on content.** `blog.html` (in the nav after
       Resources) lists two articles, but the client has not supplied their
       text yet, so each "Read article" button on the Blog and Resources pages

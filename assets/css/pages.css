@@ -177,6 +177,7 @@ table.ref td strong{color:var(--ink)}
 .sc-drum{flex:1;margin:0;display:grid;place-items:center;min-height:0}
 .sc-drum img{display:block;width:100%;max-width:380px;height:auto}
 
+.sc-cfr{background:var(--surface);box-shadow:var(--shadow-sm)}
 .sc-cta{
   display:flex;align-items:center;gap:18px;padding:18px 18px 18px 22px;
   border:1px solid var(--cyan-line);border-radius:12px;background:var(--surface);
@@ -194,11 +195,14 @@ table.ref td strong{color:var(--ink)}
 }
 .sc-cta:hover .sc-cta-go{background:var(--cyan-ink)}
 
+/* beside the list, keep the panel no taller than the eight questions */
+@media(min-width:1100px){.sc-drum img{max-width:290px}}
+
 /* stacked under the list on a tablet: words on the left, drum on the right */
 @media(min-width:700px) and (max-width:1099px){
   .sc-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:center;gap:22px 32px}
-  .sc-promise,.sc-meter,.sc-cta{grid-column:1}
-  .sc-drum{grid-column:2;grid-row:1 / span 3}
+  .sc-promise,.sc-meter,.sc-cfr,.sc-cta{grid-column:1}
+  .sc-drum{grid-column:2;grid-row:1 / span 4}
 }
 @media(max-width:480px){
   .sc-side{padding:20px}
@@ -1323,7 +1327,7 @@ table.ref-icon td:last-child{color:var(--cyan-ink)}
 }
 @media(min-width:620px){.ctrl{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:900px){.ctrl{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1280px){.ctrl{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1280px){.ctrl{grid-template-columns:repeat(6,1fr)}}
 .ctrl-c{
   background:var(--surface);padding:clamp(24px,2.6vw,32px) clamp(18px,2vw,26px);
   display:flex;flex-direction:column;align-items:center;text-align:center;
@@ -1369,18 +1373,18 @@ table.ref-icon td:last-child{color:var(--cyan-ink)}
 }
 .tile:hover{border-color:var(--cyan-line);transform:translateY(-2px)}
 .tile figure{
-  margin:0;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;
-  background:#fff;aspect-ratio:16/9;
+  margin:0;
 }
-.tile img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.tile img{width:100%;max-width:300px;height:auto;margin:0 auto;display:block}
 .tile b{
   font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--cyan-ink);
   margin-top:15px;
 }
 .tile p{font-size:13px;line-height:1.5;margin-top:7px}
-.tiles + .zoom-hint{margin-top:22px}
 
 /* ---------- why APIQR ---------- */
+.why-top{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+@media(min-width:1000px){.why-top{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px}}
 .whyg{
   list-style:none;margin:clamp(34px,4vw,54px) 0 0;padding:0;
   display:grid;grid-template-columns:1fr;gap:26px 0;
@@ -1581,15 +1585,18 @@ table.ref-icon td:last-child{color:var(--cyan-ink)}
   margin:0;display:flex;flex-direction:column;padding:26px 24px;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);
 }
+/* a lone quote gets a wide card; two or more fall back into the columns */
+.ab-q:only-child{grid-column:1/-1;max-width:880px;padding:clamp(26px,3vw,40px)}
+.ab-q:only-child p{font-size:clamp(17px,1.5vw,20px)}
 .ab-q > svg{color:var(--cyan)}
 .ab-q p{font-size:16px;line-height:1.6;color:var(--ink);margin-top:14px;flex:1}
 .ab-q footer{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
 .ab-av{
-  width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:var(--blue);color:#fff;font-family:var(--f-display);font-weight:700;font-size:16px;
+  width:84px;height:84px;border-radius:50%;flex:none;display:block;object-fit:cover;
 }
 .ab-q cite{display:block;font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--blue)}
 .ab-q-r{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ab-q-co{color:var(--cyan-ink);font-weight:600}
 
 /* closing call to action */
 .ab-cta{background:var(--blue);color:#C3D2EA;position:relative;overflow:hidden}

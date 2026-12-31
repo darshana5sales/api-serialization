@@ -185,7 +185,7 @@
   /* ---------- image lightbox ----------
      Screens are dense, so let people open one full size. The trigger is added
      by script: without JS the images are simply images, which is correct. */
-  var zoomables = document.querySelectorAll(".shot-frame img, .pf-screen img, .gallery figure img, .tile figure img");
+  var zoomables = document.querySelectorAll(".shot-frame img, .pf-screen img, .gallery figure img");
   if (zoomables.length) {
     var lb = document.createElement("div");
     lb.className = "lb";
@@ -217,7 +217,7 @@
     var lbNext  = lb.querySelector(".lb-next");
     var lbCount = lb.querySelector(".lb-count");
     var lastFocus = null;
-    // the screens in one tile list or gallery can be stepped through in place;
+    // the screens in one gallery can be stepped through in place;
     // it stops at either end rather than wrapping round
     var group = [];
     var at = 0;
@@ -225,20 +225,15 @@
     function show(img) {
       lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt || "";
-      // caption, best source first: the tab panel's own heading, then the
-      // tile's title, then a figcaption, then the alt text
+      // caption, best source first: the tab panel's own heading, then
+      // a figcaption, then the alt text
       var panel = img.closest(".shot-panel");
-      var tile  = img.closest(".tile");
       var fig   = img.closest("figure");
       var cap   = fig && fig.querySelector("figcaption:not(.lb-cap)");
       if (panel && panel.querySelector(".shot-info h3")) {
         var lead = panel.querySelector(".shot-info > p");
         lbCap.innerHTML = "<b>" + panel.querySelector(".shot-info h3").textContent + "</b>" +
                           (lead ? lead.textContent : "");
-      } else if (tile && tile.querySelector("b")) {
-        var sub = tile.querySelector("p");
-        lbCap.innerHTML = "<b>" + tile.querySelector("b").textContent + "</b>" +
-                          (sub ? sub.textContent : "");
       } else if (cap) {
         lbCap.innerHTML = cap.innerHTML;
       } else {
@@ -263,7 +258,7 @@
 
     function open(img) {
       lastFocus = document.activeElement;
-      var set = img.closest(".tiles, .gallery");
+      var set = img.closest(".gallery");
       group = set
         ? Array.prototype.filter.call(zoomables, function (z) { return set.contains(z); })
         : [img];
@@ -307,11 +302,6 @@
       var frame = panel.querySelector(".shot-frame");
       if (!frame || panel.querySelector(".zoom-hint")) return;
       zoomHint(frame, "Click the screen to enlarge");
-    });
-    document.querySelectorAll(".tiles").forEach(function (list) {
-      var next = list.nextElementSibling;
-      if (next && next.classList.contains("zoom-hint")) return;
-      zoomHint(list, "Click any screen to enlarge");
     });
 
     lbClose.addEventListener("click", close);
