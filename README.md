@@ -142,8 +142,6 @@ added, re-check that at 1265×575 before shipping.
       "Learn about SSCC" on Resources points at `gsr-20e-api-qr-code.html#sscc`
       until it arrives. Each spot is marked with an HTML comment in
       `_src/pages/blog.html` and `_src/pages/resources.html`.
-- [ ] **Phone number** `+91 90990 00000` appears in the topbar, footer and
-      contact page and reads as a placeholder.
 - [ ] **Install count** is `300+` here but the brief says `250+` elsewhere —
       see the comment in `_src/pages/index.html`.
 - [ ] **Social links** in the footer are `href="#"`.

@@ -1585,9 +1585,6 @@ table.ref-icon td:last-child{color:var(--cyan-ink)}
   margin:0;display:flex;flex-direction:column;padding:26px 24px;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);
 }
-/* a lone quote gets a wide card; two or more fall back into the columns */
-.ab-q:only-child{grid-column:1/-1;max-width:880px;padding:clamp(26px,3vw,40px)}
-.ab-q:only-child p{font-size:clamp(17px,1.5vw,20px)}
 .ab-q > svg{color:var(--cyan)}
 .ab-q p{font-size:16px;line-height:1.6;color:var(--ink);margin-top:14px;flex:1}
 .ab-q footer{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
@@ -1597,6 +1594,32 @@ table.ref-icon td:last-child{color:var(--cyan-ink)}
 .ab-q cite{display:block;font-style:normal;text-transform:none;letter-spacing:0;font-family:var(--f-display);font-weight:700;font-size:15.5px;color:var(--blue)}
 .ab-q-r{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.4}
 .ab-q-co{color:var(--cyan-ink);font-weight:600}
+
+/* a lone quote fills the row: the person on a tinted panel, the quote beside
+   it. Two or more fall back into the plain columns above. */
+.ab-q:only-child{grid-column:1/-1;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.ab-q:only-child > svg{width:56px;height:56px;margin:clamp(22px,3vw,40px) 0 0 clamp(16px,3.4vw,54px)}
+.ab-q:only-child p{
+  font-size:clamp(18px,1.75vw,26px);line-height:1.55;
+  margin:0;padding:10px clamp(24px,4vw,64px) clamp(26px,3.4vw,48px);
+}
+.ab-q:only-child footer{
+  margin:0;padding:24px;border-top:1px solid var(--cyan-line);
+  background:linear-gradient(160deg,var(--cyan-soft),#DDF3FD);
+}
+.ab-q:only-child cite{font-size:18px}
+.ab-q:only-child .ab-q-r{font-size:14.5px;color:var(--body)}
+.ab-q:only-child .ab-q-co{color:var(--cyan-ink)}
+@media(min-width:760px){
+  .ab-q:only-child{display:grid;grid-template-columns:clamp(260px,25vw,380px) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr}
+  .ab-q:only-child > svg{grid-column:2;grid-row:2}
+  .ab-q:only-child p{grid-column:2;grid-row:3}
+  .ab-q:only-child footer{
+    grid-column:1;grid-row:1 / -1;flex-direction:column;justify-content:center;text-align:center;
+    gap:18px;padding:clamp(28px,3vw,44px) 24px;border-top:0;border-right:1px solid var(--cyan-line);
+  }
+  .ab-q:only-child .ab-av{width:clamp(128px,11vw,168px);height:clamp(128px,11vw,168px);border:5px solid #fff;box-shadow:var(--shadow)}
+}
 
 /* closing call to action */
 .ab-cta{background:var(--blue);color:#C3D2EA;position:relative;overflow:hidden}
