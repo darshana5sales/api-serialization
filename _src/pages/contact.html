@@ -96,7 +96,9 @@
         <!-- Wire the action to the confirmed destination before launch.
              Until then site.js validates and routes to thank-you.html so the
              conversion stays measurable. -->
-        <form class="enquiry" method="post" action="#" novalidate>
+        <!-- data-endpoint: the Google Apps Script web app that emails the enquiry.
+             "Existing customer support" goes to support, everything else to sales. -->
+        <form class="enquiry" method="post" action="#" data-endpoint="">
 
           <h3 class="ct-form-sub">Contact information</h3>
 
@@ -177,6 +179,7 @@
             </button>
             <small>Fields marked with <span class="req" aria-hidden="true">*</span> are mandatory.</small>
           </div>
+          <p class="form-msg" role="alert" hidden></p>
 
         </form>
       </div>

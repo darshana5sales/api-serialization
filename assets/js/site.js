@@ -162,10 +162,10 @@
   }
 
   /* ---------- enquiry form ----------
-     No back end is wired yet. Until the client confirms the destination
-     inbox or CRM, the form validates, then hands off to thank-you.html so
-     the conversion is measurable. Replace the submit handler with a real
-     POST when the endpoint exists.                                        */
+     Posts to the web app named in the form's data-endpoint and only moves on
+     to thank-you.html once that confirms the email was sent. Anything else
+     keeps what was typed and offers a pre-filled email instead, so an enquiry
+     is never lost silently. */
   var form = document.querySelector("form.enquiry");
   if (form) {
     // links elsewhere pre-select the enquiry type: contact.html?doc=brochure
@@ -173,12 +173,54 @@
     var subj = form.querySelector("#subject");
     if (pick && subj && subj.querySelector('option[value="' + pick[1] + '"]')) subj.value = pick[1];
 
+    var btn = form.querySelector('button[type="submit"]');
+    var note = form.querySelector(".form-msg");
+    var sending = false;
+
+    var val = function (n) { var f = form.querySelector('[name="' + n + '"]'); return f ? f.value.trim() : ""; };
+    var busy = function (on) {
+      sending = on;
+      btn.disabled = on;
+      form.setAttribute("aria-busy", String(on));
+    };
+    var failed = function () {
+      busy(false);
+      var to = (val("subject") === "support" ? "support" : "sales") + "@apiserialization.com";
+      var body = ["Full name: " + val("fullname"), "Designation: " + val("designation"),
+                  "Company: " + val("company"), "Contact number: " + val("phone"),
+                  "Work email: " + val("email"), "", val("details")].join("\r\n");
+      var a = document.createElement("a");
+      a.href = "mailto:" + to + "?subject=" +
+        encodeURIComponent(subj.options[subj.selectedIndex].text + ": " + val("company")) +
+        "&body=" + encodeURIComponent(body);
+      a.textContent = "email " + to;
+      note.textContent = "We could not send your enquiry from this page. Please ";
+      note.appendChild(a);
+      note.appendChild(document.createTextNode(" (your details are already filled in) or call +91 75730 35323."));
+      note.hidden = false;
+    };
+
+    // back button from thank-you.html can restore the page mid-send
+    window.addEventListener("pageshow", function () { busy(false); });
+
     form.addEventListener("submit", function (e) {
-      var trap = form.querySelector('input[name="website"]');
-      if (trap && trap.value) { e.preventDefault(); return; }
-      if (!form.checkValidity()) return;          // let the browser report it
-      e.preventDefault();
-      window.location.href = "thank-you.html";
+      e.preventDefault();                         // the browser has already validated
+      if (sending) return;
+      note.hidden = true;
+      var url = form.getAttribute("data-endpoint");
+      if (!url || !window.fetch) { failed(); return; }
+      busy(true);
+      var timer, ctl = window.AbortController ? new AbortController() : null;
+      if (ctl) timer = setTimeout(function () { ctl.abort(); }, 30000);
+      // URL-encoded, so the browser sends it cross-origin without a preflight
+      fetch(url, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || r.ok !== true) throw new Error("not sent");
+          window.location.href = "thank-you.html";
+        })
+        .catch(failed)
+        .then(function () { clearTimeout(timer); });
     });
   }
 

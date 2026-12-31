@@ -130,8 +130,9 @@ added, re-check that at 1265×575 before shipping.
 
 ## Outstanding before the client sees this
 
-- [ ] **Contact form does not submit.** `contact.html` has `action="#"` — it
-      posts nowhere. This is the site's primary conversion path.
+- [ ] **Contact form needs its endpoint.** Paste the Google Apps Script web
+      app URL into `data-endpoint` in `_src/pages/contact.html` and rebuild.
+      Until then the form offers a pre-filled email instead of sending.
 - [ ] **More testimonials.** `about.html` shows only client-confirmed quotes
       (Apothecon so far). Add a `blockquote.ab-q` for each new approval.
 - [ ] **Blog articles waiting on content.** `blog.html` (in the nav after

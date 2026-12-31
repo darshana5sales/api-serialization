@@ -237,6 +237,13 @@ form.enquiry{padding:26px;display:grid;grid-template-columns:1fr;gap:18px}
 .form-submit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .form-submit .btn{flex:none}
 .form-submit small{font-size:13px;color:var(--muted)}
+.form-submit .btn:disabled{opacity:.6;cursor:progress}
+.form-msg{
+  grid-column:1/-1;padding:14px 16px;border:1px solid var(--yellow);border-radius:var(--r);
+  background:var(--yellow-soft);color:var(--ink);font-size:15px;line-height:1.5;
+}
+.form-msg[hidden]{display:none}
+.form-msg a{color:var(--cyan-ink);font-weight:600;overflow-wrap:anywhere}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 .contact-aside{display:flex;flex-direction:column;gap:18px}
